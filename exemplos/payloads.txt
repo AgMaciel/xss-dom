@@ -1,0 +1,30 @@
+## Payloads de Exemplo (para teste local)
+
+```
+?nome=<script>alert('XSS')</script>
+?nome=<img src=x onerror=alert('XSS')>
+?nome=<svg onload=alert('XSS')>
+```
+
+## Como Testar (Ambiente Local)
+
+1. Clone o repositório
+2. Abra os arquivos HTML localmente
+3. Teste as URLs com payloads
+4. Compare comportamento vulnerável vs seguro
+
+## Boas Práticas de Segurança
+
+1. **Nunca use innerHTML com dados não confiáveis**
+2. **Prefira textContent ou innerText**
+3. **Sanitize entradas com bibliotecas como DOMPurify**
+4. **Implemente Content Security Policy (CSP)**
+5. **Valide e escape os dados no servidor e cliente**
+
+## Recursos de Aprendizado
+
+- OWASP XSS Prevention Cheat Sheet
+- PortSwigger Web Security Academy
+- HackTheBox / TryHackMe (ambientes legais)
+
+## Licença

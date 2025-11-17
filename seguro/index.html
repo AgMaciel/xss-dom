@@ -1,0 +1,49 @@
+// ...existing code...
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Exemplo SEGURO (DOM)</title>
+</head>
+<body>
+  <h1>Seguro: prevenção de DOM-based XSS</h1>
+
+  <p>Mostra duas abordagens: (A) seguro com textContent e (B) sanitização controlada (DOMPurify).</p>
+  <ul>
+    <li><a href="?nome=%3Cstrong%3EAluno%3C%2Fstrong%3E">Testar com &lt;strong&gt; codificado</a></li>
+  </ul>
+
+  <h2>Saída segura (textContent)</h2>
+  <div id="saida-textcontent" style="border:1px solid #0a0;padding:8px;"></div>
+
+  <h2>Saída com sanitização (DOMPurify: permite <strong>)</h2>
+  <div id="saida-sanitizado" style="border:1px solid #00a;padding:8px;"></div>
+
+  <!-- DOMPurify CDN (opcional): usado para exemplificar sanitização controlada -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.4.0/purify.min.js"></script>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const nome = params.get('nome');
+
+    // A) Método seguro: textContent (imprime como texto, sem interpretar HTML)
+    const outText = document.getElementById('saida-textcontent');
+    if (nome) {
+      outText.textContent = 'Olá, ' + nome + '!';
+    } else {
+      outText.textContent = 'Nenhum nome informado.';
+    }
+
+    // B) Sanitização: se quiser permitir um conjunto controlado de tags (ex.: <strong>)
+    const outSan = document.getElementById('saida-sanitizado');
+    if (nome) {
+      // DOMPurify garante remoção de atributos/event handlers perigosos.
+      // Aqui permitimos apenas a tag <strong> como exemplo didático.
+      const clean = DOMPurify.sanitize(nome, { ALLOWED_TAGS: ['strong'] });
+      outSan.innerHTML = 'Olá, ' + clean + '!';
+    } else {
+      outSan.textContent = 'Nenhum nome informado.';
+    }
+  </script>
+</body>
+</html>

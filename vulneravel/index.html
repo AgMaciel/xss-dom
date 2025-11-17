@@ -1,0 +1,32 @@
+// ...existing code...
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Exemplo VULNERÁVEL (DOM XSS)</title>
+</head>
+<body>
+  <h1>Vulnerável: demonstração DOM-based XSS</h1>
+
+  <p>Parâmetro usado: <code>?nome=...</code></p>
+  <ul>
+    <li><a href="?nome=%3Cstrong%3EAluno%3C%2Fstrong%3E">Demonstrar <strong>Aluno</strong> (codificado)</a></li>
+    <li><a href="?nome=Jo%C3%A3o">Demonstrar nome simples (João)</a></li>
+  </ul>
+
+  <div id="resultado" style="border:1px solid #ccc;padding:8px;"></div>
+
+  <script>
+    // VULNERÁVEL: insere conteúdo diretamente com innerHTML
+    const params = new URLSearchParams(window.location.search);
+    const nome = params.get('nome'); // origem controlada pelo usuário
+    if (nome) {
+      const elemento = document.getElementById('resultado');
+      // Atribuição insegura: interpreta HTML recebido
+      elemento.innerHTML = 'Olá, ' + nome + '!';
+    } else {
+      document.getElementById('resultado').textContent = 'Nenhum nome informado.';
+    }
+  </script>
+</body>
+</html>
